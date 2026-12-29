@@ -1,7 +1,7 @@
 <div dir="rtl" align="right">
 
 <p align="center">
-  <img src="assets/banner.jpg" alt="KMBTA Type" width="100%" />
+  <img src="assets/demo.gif" alt="KMBTA Type" width="100%" />
 </p>
 
 <h1 align="center">KMBTA Type</h1>

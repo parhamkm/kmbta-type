@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/banner.jpg" alt="KMBTA Type Banner" width="100%" />
+<img src="assets/demo.gif" alt="KMBTA Type Live Demo" width="100%" />
 
 # KMBTA Type
 
