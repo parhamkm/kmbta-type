@@ -11,7 +11,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-3B82F6?style=flat-square)](LICENSE)
 [![Zero Network](https://img.shields.io/badge/Privacy-100%25%20Offline-2EA44F?style=flat-square)](#features)
 
-[Features](#features) · [Shortcuts](#shortcuts) · [Build & Run](#build--run) · [فارسی](#معرفی-فارسی)
+[Features](#features) · [Shortcuts](#shortcuts) · [Build & Run](#build--run) · [فارسی](README.fa.md)
 
 </div>
 
