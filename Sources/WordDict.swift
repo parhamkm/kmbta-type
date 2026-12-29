@@ -28,6 +28,18 @@ enum WordDict {
         "true", "false", "null", "none", "void", "self", "main", "init", "push", "pull", "diff",
         "commit", "branch", "merge", "clone", "fork", "repo", "docker", "nginx", "linux", "macos",
         "windows", "android", "chrome", "safari", "swift", "python", "kotlin", "react", "node",
+        "layout", "google", "youtube", "telegram", "instagram", "apple", "spotify", "discord",
+        "server", "client", "status", "error", "config", "update", "install", "deploy", "readme",
+        "license", "issue", "email", "login", "logout", "admin", "token", "music", "video", "photo",
+        "image", "audio", "sound", "volume", "power", "sleep", "shutdown", "wake", "reset", "check",
+        "sorry", "maybe", "really", "always", "never", "today", "tomorrow", "yesterday", "morning",
+        "evening", "house", "office", "phone", "screen", "keyboard", "mouse", "button", "color",
+        "theme", "style", "design", "share", "download", "upload", "search", "filter", "export",
+        "import", "backup", "restore", "system", "device", "network", "router", "modem", "packet",
+        "socket", "stream", "cache", "table", "query", "index", "field", "value", "string", "number",
+        "array", "object", "class", "struct", "return", "async", "await", "print", "debug", "fresh",
+        "ready", "fixed", "working", "broken", "release", "feature", "settings", "profile", "world",
+        "github", "pages", "action", "actions", "workflow", "banner", "demo", "docs", "local",
     ]
 
     static let persianWords: Set<String> = [
@@ -113,6 +125,24 @@ enum WordDict {
         // Smart flow mode: once user is already typing Persian in this sentence,
         // convert non-English 2+ char tokens too (e.g. "jv"->"تر", "cn"->"زد", "n,"->"دو", "mvihl"->"پرهام").
         if inPersianFlow && rawWord.count >= 2 {
+            return converted
+        }
+        return nil
+    }
+
+    /// Detects when the user accidentally typed a common English word on a Persian layout
+    /// (e.g. "مثغخعف" -> "layout", "اثممخ" -> "hello").
+    static func shouldAutoConvertToEnglish(_ rawWord: String) -> String? {
+        guard rawWord.count >= 3 && rawWord.count <= 24 else { return nil }
+        // Never touch words already recognized as valid Persian
+        if persianWords.contains(rawWord) { return nil }
+        // Must contain Persian letters (U+0600..U+06FF)
+        let hasPersian = rawWord.unicodeScalars.contains { $0.value >= 0x0600 && $0.value <= 0x06FF }
+        guard hasPersian else { return nil }
+        let converted = LayoutMapper.convert(rawWord, direction: .faToEn)
+        let lower = converted.lowercased()
+        guard lower.allSatisfy({ $0.isASCII && $0.isLetter }) else { return nil }
+        if englishWhitelist.contains(lower) {
             return converted
         }
         return nil

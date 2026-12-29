@@ -448,6 +448,22 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             self.editingConvertedWord = false
             let now = ProcessInfo.processInfo.systemUptime
             let inFlow = (now - self.lastAutoConvertAt) < 15.0
+            let hasPersianChars = candidate.unicodeScalars.contains { $0.value >= 0x0600 && $0.value <= 0x06FF }
+
+            if hasPersianChars {
+                if self.state.autoLive, let enWord = WordDict.shouldAutoConvertToEnglish(candidate) {
+                    self.lastAutoConvertAt = 0
+                    self.lastUndo = (original: candidate, converted: enWord)
+                    self.logDiag("CONVERT_FA_EN '\(candidate)' -> '\(enWord)'")
+                    self.replaceTypedChars(count: candidate.count + 1, with: enWord + " ")
+                    if self.state.autoSwitchLayout {
+                        self.switchToEnglishInputSource()
+                    }
+                    DispatchQueue.main.async { self.state.lastStatus = "\(candidate) → \(enWord)" }
+                }
+                return
+            }
+
             if self.state.autoLive, let faWord = WordDict.shouldAutoConvertToPersian(candidate, inPersianFlow: inFlow, editingConverted: isEditing) {
                 self.lastAutoConvertAt = now
                 self.lastUndo = (original: candidate, converted: faWord)
@@ -463,9 +479,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             return
         }
 
-        // Accumulate ASCII typing chars into current word buffer
-        if let chars = ev.charactersIgnoringModifiers, chars.count == 1, let ch = chars.first {
-            if (ch.isASCII && ch.isLetter) || ["[", "]", ";", "'", ","].contains(ch) {
+        // Accumulate ASCII or Persian typing chars into current word buffer
+        if let chars = ev.characters, chars.count == 1, let ch = chars.first {
+            let isPersian = ch.unicodeScalars.contains { $0.value >= 0x0600 && $0.value <= 0x06FF }
+            if (ch.isASCII && ch.isLetter) || ["[", "]", ";", "'", ","].contains(ch) || isPersian {
                 self.wordBuffer.append(ch)
                 if self.wordBuffer.count > 32 { self.wordBuffer = "" }
             } else {
@@ -496,6 +513,24 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             }
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.04) {
                 self.isInjecting = false
+            }
+        }
+    }
+
+    private func switchToEnglishInputSource() {
+        guard let list = TISCreateInputSourceList(nil, false)?.takeRetainedValue() as? [TISInputSource] else { return }
+        for src in list {
+            guard let idPtr = TISGetInputSourceProperty(src, kTISPropertyInputSourceID) else { continue }
+            let id = Unmanaged<CFString>.fromOpaque(idPtr).takeUnretainedValue() as String
+            if id == "com.apple.keylayout.ABC" || id == "com.apple.keylayout.US" || id.lowercased().contains(".us") {
+                if let current = TISCopyCurrentKeyboardInputSource()?.takeRetainedValue(),
+                   let curPtr = TISGetInputSourceProperty(current, kTISPropertyInputSourceID) {
+                    let curId = Unmanaged<CFString>.fromOpaque(curPtr).takeUnretainedValue() as String
+                    if curId == id { return }
+                }
+                TISSelectInputSource(src)
+                logDiag("SWITCH_LAYOUT -> \(id)")
+                return
             }
         }
     }
