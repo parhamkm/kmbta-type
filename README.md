@@ -1,13 +1,17 @@
 <div align="center">
 
+<img src="assets/banner.jpg" alt="KMBTA Type Banner" width="100%" />
+
 # KMBTA Type
 
 **Type Persian or English on the wrong keyboard layout — fixed live, 100% locally.**
 
-[![macOS](https://img.shields.io/badge/macOS-13%2B-black?logo=apple)](https://www.apple.com/macos/)
-[![Swift](https://img.shields.io/badge/Swift-5.9%2B-F05138?logo=swift&logoColor=white)](https://swift.org/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Zero Network](https://img.shields.io/badge/Privacy-100%25%20Offline-2ea44f)](#privacy)
+[![macOS](https://img.shields.io/badge/macOS-13%2B-0A0A0C?style=flat-square&logo=apple&logoColor=white)](https://www.apple.com/macos/)
+[![Swift](https://img.shields.io/badge/Swift-5.9%2B-F05138?style=flat-square&logo=swift&logoColor=white)](https://swift.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-3B82F6?style=flat-square)](LICENSE)
+[![Zero Network](https://img.shields.io/badge/Privacy-100%25%20Offline-2EA44F?style=flat-square)](#features)
+
+[Features](#features) · [Shortcuts](#shortcuts) · [Build & Run](#build--run) · [فارسی](#معرفی-فارسی)
 
 </div>
 
