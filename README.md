@@ -6,12 +6,13 @@
 
 **Type Persian or English on the wrong keyboard layout — fixed live, 100% locally.**
 
+[![CI](https://github.com/denkikmbta/kmbta-type/actions/workflows/ci.yml/badge.svg)](https://github.com/denkikmbta/kmbta-type/actions/workflows/ci.yml)
 [![macOS](https://img.shields.io/badge/macOS-13%2B-0A0A0C?style=flat-square&logo=apple&logoColor=white)](https://www.apple.com/macos/)
 [![Swift](https://img.shields.io/badge/Swift-5.9%2B-F05138?style=flat-square&logo=swift&logoColor=white)](https://swift.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-3B82F6?style=flat-square)](LICENSE)
 [![Zero Network](https://img.shields.io/badge/Privacy-100%25%20Offline-2EA44F?style=flat-square)](#features)
 
-[Features](#features) · [Shortcuts](#shortcuts) · [Build & Run](#build--run) · [فارسی](README.fa.md)
+[Live Demo](https://denkikmbta.github.io/kmbta-type/) · [Features](#features) · [Shortcuts](#shortcuts) · [Build & Run](#build--run) · [Contributing](CONTRIBUTING.md) · [فارسی](README.fa.md)
 
 </div>
 
@@ -98,6 +99,14 @@ kmbta-type/
 - کاملاً **آفلاین و خصوصی** (صفر درخواست شبکه، صفر وابستگی خارجی)
 - محافظت خودکار از لینک‌ها، ایمیل‌ها، `@handle` و اعداد
 - پشتیبانی از **`⌥⌘L`** (تبدیل متن انتخاب‌شده)، **`⇧⇧`** (دبل‌تپ Shift راست) و **`⌥⌘Z`** (بازگردانی آخرین تبدیل)
+
+## Acknowledgments
+
+Inspired by [Diyar](https://diyar.digital/fa/), a Persian/English keyboard layout utility on Windows. **KMBTA Type** is an independent, native, open-source macOS implementation.
+
+## Contributing
+
+Contributions are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines on suggesting words, improving mappings, or submitting pull requests.
 
 ## License
 

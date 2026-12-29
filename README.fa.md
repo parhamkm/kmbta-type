@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <a href="README.md">English</a> · <a href="#ویژگی‌ها">ویژگی‌ها</a> · <a href="#میانبرها">میانبرها</a> · <a href="#ساخت-و-اجرا">ساخت و اجرا</a>
+  <a href="https://denkikmbta.github.io/kmbta-type/">دموی زنده</a> · <a href="README.md">English</a> · <a href="#ویژگی‌ها">ویژگی‌ها</a> · <a href="#میانبرها">میانبرها</a> · <a href="CONTRIBUTING.md">مشارکت</a>
 </p>
 
 ---
@@ -85,6 +85,10 @@ kmbta-type/
 │   └── test_mapper.swift    # تست‌های واحد
 └── build.sh                 # اسکریپت ساخت بسته macOS .app
 ```
+
+## الهام‌بخش
+
+ایده اولیه این پروژه از ابزار [دیار (Diyar)](https://diyar.digital/fa/) روی ویندوز الهام گرفته شده است. `KMBTA Type` یک پیاده‌سازی مستقل، بومی و متن‌باز برای macOS است.
 
 ## مجوز
 

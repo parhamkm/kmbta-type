@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>KMBTA Type — تبدیل زنده فارسی و انگلیسی روی macOS</title>
+  <meta name="description" content="ابزار بومی و متن‌باز macOS برای اصلاح زنده چیدمان اشتباه کیبورد فارسی و انگلیسی، کاملاً آفلاین و محلی." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0A0A0C;
+      --surface: #141418;
+      --surface-2: #1A1A20;
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #F5F5F7;
+      --muted: #9898A3;
+      --accent: #FA2D48;
+      --ok: #30D158;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Vazirmatn", -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.7;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(640px 380px at 50% -10%, rgba(250, 45, 72, 0.10), transparent 65%),
+        radial-gradient(500px 300px at 80% 10%, rgba(255, 255, 255, 0.04), transparent 70%);
+    }
+
+    .wrap {
+      position: relative;
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 36px 20px 64px;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 52px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: -0.01em;
+    }
+
+    .monogram {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: var(--text);
+      color: var(--bg);
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 13.5px;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.18s ease;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    header {
+      text-align: center;
+      margin-bottom: 44px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    h1 {
+      margin: 0 0 14px;
+      font-size: clamp(30px, 5vw, 46px);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.25;
+    }
+
+    .lead {
+      max-width: 580px;
+      margin: 0 auto 28px;
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .cta-row {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.15s ease, opacity 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+
+    .btn-primary {
+      background: var(--text);
+      color: var(--bg);
+    }
+    .btn-primary:hover { opacity: 0.92; }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { border-color: rgba(255, 255, 255, 0.2); }
+
+    .playground {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 36px;
+    }
+
+    .pg-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .pg-badge {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .pg-input {
+      width: 100%;
+      background: #0D0D10;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 15px;
+      font-family: "JetBrains Mono", "Vazirmatn", monospace;
+      font-size: 15px;
+      outline: none;
+      direction: auto;
+      transition: border-color 0.18s ease;
+    }
+    .pg-input:focus { border-color: rgba(255, 255, 255, 0.28); }
+
+    .pg-out {
+      margin-top: 12px;
+      padding: 14px 15px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 18px;
+      font-weight: 600;
+      min-height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .copy-btn {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-family: inherit;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .copy-btn:hover { color: var(--text); }
+
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .preset {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-family: "JetBrains Mono", "Vazirmatn", monospace;
+      font-size: 11.5px;
+      cursor: pointer;
+    }
+    .preset:hover { color: var(--text); border-color: rgba(255,255,255,0.22); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin-bottom: 36px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 18px;
+    }
+
+    .card h3 {
+      margin: 0 0 6px;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+
+    .code-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin-bottom: 36px;
+    }
+
+    .code-card h3 {
+      margin: 0 0 10px;
+      font-size: 14.5px;
+    }
+
+    pre {
+      margin: 0;
+      padding: 14px 16px;
+      background: #0D0D10;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      overflow-x: auto;
+      direction: ltr;
+      text-align: left;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12.5px;
+      line-height: 1.65;
+      color: #E5E5EA;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding-top: 22px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    footer a {
+      color: var(--text);
+      text-decoration: none;
+      border-bottom: 1px solid var(--border);
+    }
+    footer a:hover { border-color: var(--text); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <div class="brand">
+        <div class="monogram">فا</div>
+        <span>KMBTA Type</span>
+      </div>
+      <div class="nav-links">
+        <a href="https://github.com/denkikmbta/kmbta-type">GitHub</a>
+        <a href="https://github.com/denkikmbta/kmbta-type/blob/main/README.md">English</a>
+        <a href="https://github.com/denkikmbta/kmbta-type/blob/main/CONTRIBUTING.md">مشارکت</a>
+      </div>
+    </nav>
+
+    <header>
+      <div class="pill"><span class="dot"></span><span>متن‌باز برای macOS · ۱۰۰٪ آفلاین</span></div>
+      <h1>چیدمان اشتباه کیبورد را در لحظه اصلاح کن</h1>
+      <p class="lead">
+        ابزار سبک و بومی منوبار macOS برای تبدیل زنده فارسی و انگلیسی روی کلید <strong>Space</strong>، بدون ارسال هیچ متنی به اینترنت و بدون وابستگی خارجی.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://github.com/denkikmbta/kmbta-type">مشاهده در GitHub</a>
+        <a class="btn btn-secondary" href="#install">ساخت و اجرا</a>
+      </div>
+    </header>
+
+    <section class="playground" aria-label="تست زنده تبدیل">
+      <div class="pg-head">
+        <span>تست زنده تبدیل در مرورگر</span>
+        <span class="pg-badge" id="dirBadge">EN → FA</span>
+      </div>
+      <input id="input" class="pg-input" type="text" value="sghl oj,vd" placeholder="sghl oj,vd یا اثممخ صخقمی..." />
+      <div class="pg-out">
+        <span id="output">سلام چطوری</span>
+        <button class="copy-btn" id="copyBtn" type="button">کپی</button>
+      </div>
+      <div class="presets">
+        <button class="preset" type="button" data-val="sghl oj,vd">sghl oj,vd</button>
+        <button class="preset" type="button" data-val="اثممخ صخقمی">اثممخ صخقمی</button>
+        <button class="preset" type="button" data-val="sghl https://github.com">sghl https://github.com</button>
+        <button class="preset" type="button" data-val="ld;kdl">ld;kdl</button>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h3>تبدیل زنده روی Space</h3>
+        <p>تشخیص خودکار جریان تایپ فارسی با دیکشنری محلی و حفظ کامل لینک‌ها، ایمیل‌ها، اعداد و `@handle`ها.</p>
+      </div>
+      <div class="card">
+        <h3>تغییر خودکار چیدمان سیستم</h3>
+        <p>پس از تشخیص اولین کلمه فارسی، ورودی macOS را به `Persian-ISIRI 2901` تغییر می‌دهد تا ویرایش کاملاً بومی باشد.</p>
+      </div>
+      <div class="card">
+        <h3>حریم خصوصی واقعی</h3>
+        <p>نوشته‌شده با Swift و SwiftUI خالص. صفر درخواست شبکه، صفر تله‌متری و بازگردانی خودکار کلیپ‌بورد.</p>
+      </div>
+    </section>
+
+    <section class="code-card" id="install">
+      <h3>ساخت سریع روی macOS</h3>
+      <pre><code>git clone https://github.com/denkikmbta/kmbta-type.git
+cd kmbta-type
+chmod +x build.sh
+./build.sh
+open "build/KMBTA Type.app"</code></pre>
+    </section>
+
+    <footer>
+      <span>منتشر شده تحت مجوز MIT توسط <a href="https://github.com/denkikmbta">denkikmbta</a></span>
+      <span>با الهام از ایده <a href="https://diyar.digital/fa/">دیار (Diyar)</a> روی ویندوز</span>
+    </footer>
+  </div>
+
+  <script>
+    const enToFa = {
+      q:"ض",w:"ص",e:"ث",r:"ق",t:"ف",y:"غ",u:"ع",i:"ه",o:"خ",p:"ح","[":"ج","]":"چ",
+      a:"ش",s:"س",d:"ی",f:"ب",g:"ل",h:"ا",j:"ت",k:"ن",l:"م",";":"ک","'":"گ",
+      z:"ظ",x:"ط",c:"ز",v:"ر",b:"ذ",n:"د",m:"پ",",":"و",
+      Q:"ض",W:"ص",E:"ث",R:"ق",T:"ف",Y:"غ",U:"ع",I:"ه",O:"خ",P:"ح",
+      A:"ش",S:"س",D:"ی",F:"ب",G:"ل",H:"آ",J:"ت",K:"ن",L:"م",
+      Z:"ظ",X:"ط",C:"ز",V:"ر",B:"ذ",N:"د",M:"پ"
+    };
+    const faToEn = {};
+    for (const [k, v] of Object.entries(enToFa)) {
+      if (!faToEn[v] && k === k.toLowerCase()) faToEn[v] = k;
+    }
+    faToEn["آ"] = "h";
+
+    function shouldPreserve(tok) {
+      return /^https?:\/\//i.test(tok) || /^www\./i.test(tok) || /@/.test(tok) || /^[0-9۰-۹.,:/-]+$/.test(tok);
+    }
+
+    function detectDir(str) {
+      let en = 0, fa = 0;
+      for (const ch of str) {
+        if (/[a-zA-Z]/.test(ch)) en++;
+        else if (/[\u0600-\u06FF]/.test(ch)) fa++;
+      }
+      return fa > en ? "faToEn" : "enToFa";
+    }
+
+    function convert(str) {
+      const dir = detectDir(str);
+      const map = dir === "enToFa" ? enToFa : faToEn;
+      const out = str.split(/(\s+)/).map(tok => {
+        if (/^\s+$/.test(tok) || shouldPreserve(tok)) return tok;
+        return [...tok].map(ch => map[ch] || ch).join("");
+      }).join("");
+      return { out, dir };
+    }
+
+    const inputEl = document.getElementById("input");
+    const outputEl = document.getElementById("output");
+    const badgeEl = document.getElementById("dirBadge");
+    const copyBtn = document.getElementById("copyBtn");
+
+    function render() {
+      const { out, dir } = convert(inputEl.value);
+      outputEl.textContent = out || "—";
+      outputEl.style.direction = dir === "enToFa" ? "rtl" : "ltr";
+      badgeEl.textContent = dir === "enToFa" ? "EN → FA" : "FA → EN";
+    }
+
+    inputEl.addEventListener("input", render);
+    document.querySelectorAll(".preset").forEach(btn => {
+      btn.addEventListener("click", () => {
+        inputEl.value = btn.dataset.val;
+        render();
+      });
+    });
+    copyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(outputEl.textContent);
+        copyBtn.textContent = "کپی شد";
+        setTimeout(() => copyBtn.textContent = "کپی", 1200);
+      } catch {}
+    });
+    render();
+  </script>
+</body>
+</html>

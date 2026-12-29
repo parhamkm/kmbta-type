@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-and-test:
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run unit tests
+        run: |
+          swiftc -parse-as-library \
+            Sources/LayoutMapper.swift \
+            Sources/WordDict.swift \
+            Tests/test_mapper.swift \
+            -o /tmp/kmbta_type_test
+          /tmp/kmbta_type_test
+
+      - name: Build macOS app bundle
+        run: |
+          chmod +x build.sh
+          ./build.sh
+          test -f "build/KMBTA Type.app/Contents/MacOS/KMBTAType"
