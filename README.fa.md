@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <a href="https://denkikmbta.github.io/kmbta-type/">دموی زنده</a> · <a href="README.md">English</a> · <a href="#ویژگی‌ها">ویژگی‌ها</a> · <a href="#میانبرها">میانبرها</a> · <a href="CONTRIBUTING.md">مشارکت</a>
+  <a href="https://parhamkm.github.io/kmbta-type/">دموی زنده</a> · <a href="README.md">English</a> · <a href="#ویژگی‌ها">ویژگی‌ها</a> · <a href="#میانبرها">میانبرها</a> · <a href="CONTRIBUTING.md">مشارکت</a>
 </p>
 
 ---
@@ -47,7 +47,7 @@ ld;kdl        →    میکنیم
 ## ساخت و اجرا
 
 ```bash
-git clone https://github.com/denkikmbta/kmbta-type.git
+git clone https://github.com/parhamkm/kmbta-type.git
 cd kmbta-type
 chmod +x build.sh
 ./build.sh

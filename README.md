@@ -6,13 +6,13 @@
 
 **Type Persian or English on the wrong keyboard layout — fixed live, 100% locally.**
 
-[![CI](https://github.com/denkikmbta/kmbta-type/actions/workflows/ci.yml/badge.svg)](https://github.com/denkikmbta/kmbta-type/actions/workflows/ci.yml)
+[![CI](https://github.com/parhamkm/kmbta-type/actions/workflows/ci.yml/badge.svg)](https://github.com/parhamkm/kmbta-type/actions/workflows/ci.yml)
 [![macOS](https://img.shields.io/badge/macOS-13%2B-0A0A0C?style=flat-square&logo=apple&logoColor=white)](https://www.apple.com/macos/)
 [![Swift](https://img.shields.io/badge/Swift-5.9%2B-F05138?style=flat-square&logo=swift&logoColor=white)](https://swift.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-3B82F6?style=flat-square)](LICENSE)
 [![Zero Network](https://img.shields.io/badge/Privacy-100%25%20Offline-2EA44F?style=flat-square)](#features)
 
-[Live Demo](https://denkikmbta.github.io/kmbta-type/) · [Features](#features) · [Shortcuts](#shortcuts) · [Build & Run](#build--run) · [Contributing](CONTRIBUTING.md) · [فارسی](README.fa.md)
+[Live Demo](https://parhamkm.github.io/kmbta-type/) · [Features](#features) · [Shortcuts](#shortcuts) · [Build & Run](#build--run) · [Contributing](CONTRIBUTING.md) · [فارسی](README.fa.md)
 
 </div>
 
@@ -53,7 +53,7 @@ ld;kdl                →   میکنیم
 ## Build & Run
 
 ```bash
-git clone https://github.com/denkikmbta/kmbta-type.git
+git clone https://github.com/parhamkm/kmbta-type.git
 cd kmbta-type
 chmod +x build.sh
 ./build.sh
